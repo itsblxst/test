@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Register Page</title>
+    <link rel="stylesheet" href="CS2701-Week4-Registration.css" />
+  </head>
+
+  <body>
+    <header></header>
+
+    <main>
+      <section id="register">
+        <h2>Create account</h2>
+
+        <form class="center" id="regForm" novalidate>
+          <label class="formLabel" for="name">Name</label>
+          <input class="textInput" id="name" name="name" type="text" placeholder="Your full name" required />
+
+          <label class="formLabel" for="email">Email</label>
+          <input class="textInput" id="email" name="email" type="email" placeholder="you@example.com" required />
+
+          <label class="formLabel" for="password">Password</label>
+          <input class="textInput" id="password" name="password" type="password" placeholder="Minimum 8 characters" required />
+
+          <label class="formLabel" for="retype">Retype Password</label>
+          <input class="textInput" id="retype" name="retype" type="password" placeholder="Re-enter your password" required />
+
+          <button type="button" id="registerBtn">Register</button>
+        </form>
+
+        <div class="center" id="hiddenSection" hidden>
+          <p id="hiddenParagraph"></p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const btn = document.getElementById('registerBtn');
+      const para = document.getElementById('hiddenParagraph');
+      const box = document.getElementById('hiddenSection');
+
+      btn.addEventListener('click', () => {
+        const name = document.getElementById('name').value.trim() || 'friend';
+        const pass = document.getElementById('password').value;
+        const retype = document.getElementById('retype').value;
+
+        if (pass.length < 8) {
+          alert('Password must be at least 8 characters long.');
+          return;
+        }
+
+        if (pass !== retype) {
+          alert('Passwords do not match. Please retype correctly.');
+          return;
+        }
+
+        para.textContent = `Welcome, ${name}! Your account has been created successfully. Check your inbox to verify your email.`;
+        box.hidden = false;
+      });
+    </script>
+  </body>
+</html>
